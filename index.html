@@ -150,6 +150,14 @@ header{flex-wrap:wrap}.lang{margin-left:auto}
 .carousel .slide img{width:100%!important;margin-left:0!important;height:min(72vw,430px);object-fit:cover;object-position:center;border-radius:30px}
 #courseGrid .course{border-radius:30px!important}
 #courseGrid .course img{width:100%!important;margin-left:0!important;height:min(64vw,380px);object-fit:cover;object-position:center;border-radius:30px 30px 0 0}
+
+/* banners very top big round v2 */
+.hero{padding-top:10px!important}
+.carousel{border-radius:36px!important;overflow:hidden;margin:8px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.carousel .slide{border-radius:36px;overflow:hidden}
+.carousel .slide img{width:100%!important;margin-left:0!important;height:min(88vw,560px)!important;object-fit:cover;object-position:center;border-radius:36px!important;display:block}
+#courseGrid .course{border-radius:36px!important;overflow:hidden}
+#courseGrid .course img{width:100%!important;margin-left:0!important;height:min(80vw,500px)!important;object-fit:cover;object-position:center;border-radius:36px 36px 0 0!important;display:block}
 </style>
 <meta property="og:title" content="Al Noor Online Qur'an Academy">
 <meta property="og:description" content="Learn the Qur'an, Lead Your Life — Online Qur'an and Islamic education">
@@ -382,5 +390,5 @@ document.querySelectorAll('#courseGrid .course img').forEach((im,i)=>{
 });
 document.querySelectorAll('#courseGrid .course').forEach(c=>c.style.overflow='hidden');
 </script>
-</body>
+<script>(function(){var c=document.querySelector('.carousel'),hero=document.querySelector('.hero');if(c&&hero){hero.insertBefore(c,hero.firstChild);}})();</script></body>
 </html>
