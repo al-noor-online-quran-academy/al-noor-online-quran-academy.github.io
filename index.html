@@ -158,6 +158,20 @@ header{flex-wrap:wrap}.lang{margin-left:auto}
 .carousel .slide img{width:100%!important;margin-left:0!important;height:min(88vw,560px)!important;object-fit:cover;object-position:center;border-radius:36px!important;display:block}
 #courseGrid .course{border-radius:36px!important;overflow:hidden}
 #courseGrid .course img{width:100%!important;margin-left:0!important;height:min(80vw,500px)!important;object-fit:cover;object-position:center;border-radius:36px 36px 0 0!important;display:block}
+
+/* banners full uncropped v3 */
+.carousel{border-radius:32px!important;overflow:hidden;margin:8px 2px 16px}
+.carousel .slide img{width:100%!important;height:auto!important;object-fit:contain!important;border-radius:32px!important;display:block}
+#courseGrid .course img{width:100%!important;height:auto!important;object-fit:contain!important;border-radius:32px 32px 0 0!important;display:block}
+.hero{padding-left:6px!important;padding-right:6px!important}
+
+/* professional takhti */
+#qaida .takhti{background:linear-gradient(160deg,#ffffff,#fdf6e3);border:2px solid #c9a24b;border-radius:28px;box-shadow:0 14px 34px rgba(15,77,58,.16);padding:22px 16px}
+#qaida .takhti h3{color:#0f4d3a;font-size:1.35rem;border-bottom:2px solid #e7d9ae;padding-bottom:10px}
+#letters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;direction:rtl}
+#letters>*{background:linear-gradient(160deg,#fffdf4,#f7ecd0);border:2px solid #d9c37a;border-radius:18px;box-shadow:0 5px 12px rgba(15,77,58,.12);font-size:2rem;font-weight:700;color:#0f4d3a;padding:16px 0;text-align:center;cursor:pointer;transition:all .18s;-webkit-tap-highlight-color:transparent;user-select:none}
+#letters>*:active{transform:scale(.93)}
+#letters>*.touched{background:linear-gradient(160deg,#0f4d3a,#177a5b);color:#ffe9a8;border-color:#c9a24b;box-shadow:0 8px 20px rgba(15,77,58,.4);transform:scale(1.06)}
 </style>
 <meta property="og:title" content="Al Noor Online Qur'an Academy">
 <meta property="og:description" content="Learn the Qur'an, Lead Your Life — Online Qur'an and Islamic education">
@@ -295,8 +309,12 @@ function sendJoin(){
   <div class="contact">
     <h2>Join Al Noor Today!</h2>
     <p>Questions about any course? Message us — we reply personally.</p>
-    <a class="big" href="https://wa.me/923298055836">WhatsApp</a>
-    <a class="mail" href="mailto:alnooronlinequranacademy239@gmail.com">alnooronlinequranacademy239@gmail.com</a>
+    <div style="max-width:520px;margin:14px auto 0;text-align:left">
+      <input id="mailName" placeholder="Your name" style="width:100%;padding:14px 16px;border-radius:16px;border:2px solid #c9a24b;font-size:1rem;margin-bottom:10px;box-sizing:border-box">
+      <textarea id="mailMsg" rows="4" placeholder="Write your message..." style="width:100%;padding:14px 16px;border-radius:16px;border:2px solid #c9a24b;font-size:1rem;box-sizing:border-box"></textarea>
+      <button onclick="sendMail()" style="width:100%;margin-top:12px;padding:16px;border:none;border-radius:999px;background:#c9a24b;color:#0f4d3a;font-size:1.15rem;font-weight:800;cursor:pointer">✉️ Send Email</button>
+    </div>
+    <script>function sendMail(){var n=document.getElementById('mailName').value,m=document.getElementById('mailMsg').value;location.href='mailto:alnooronlinequranacademy239@gmail.com?subject='+encodeURIComponent('Al Noor Academy enquiry'+(n?' - '+n:''))+'&body='+encodeURIComponent(m);}</script>
   </div>
 </section>
 
@@ -390,5 +408,5 @@ document.querySelectorAll('#courseGrid .course img').forEach((im,i)=>{
 });
 document.querySelectorAll('#courseGrid .course').forEach(c=>c.style.overflow='hidden');
 </script>
-<script>(function(){var c=document.querySelector('.carousel'),hero=document.querySelector('.hero');if(c&&hero){hero.insertBefore(c,hero.firstChild);}})();</script><script>(function(){var m=document.getElementById('menu');if(!m)return;m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');});});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.hamb')){m.classList.remove('open');}});})();</script></body>
+<script>(function(){var c=document.querySelector('.carousel'),hero=document.querySelector('.hero');if(c&&hero){hero.insertBefore(c,hero.firstChild);}})();</script><script>(function(){var m=document.getElementById('menu');if(!m)return;m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');});});document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target)&&!e.target.closest('.hamb')){m.classList.remove('open');}});})();</script><script>(function(){var L=document.getElementById('letters');if(!L)return;L.addEventListener('click',function(e){var t=e.target;if(t===L)return;var was=t.classList.contains('touched');L.querySelectorAll('.touched').forEach(function(x){x.classList.remove('touched');});if(!was)t.classList.add('touched');});})();</script></body>
 </html>
